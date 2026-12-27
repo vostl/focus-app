@@ -4,9 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="FOCUS — личный органайзер для целей, задач и планирования">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>FOCUS — личный органайзер</title>
 <style>
 :root{color-scheme:dark;--bg:#09090d;--panel:#111118;--panel2:#171720;--line:#282833;--text:#f4f2fa;--muted:#9995a8;--accent:#9870ff;--accent2:#7650db;--good:#55c99a;--warn:#e5b65c;--bad:#ed777e;--radius:17px;--font:15px;--density:1}
@@ -144,7 +148,7 @@ document.addEventListener("change",e=>{let c=e.target.closest("[data-complete]")
 
 load();
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(err => console.warn("SW registration failed", err)));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" }).catch(err => console.warn("SW registration failed", err)));
 }
 })();
 </script>
